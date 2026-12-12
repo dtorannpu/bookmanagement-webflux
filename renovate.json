@@ -10,6 +10,19 @@
   "assignees": [
     "dtorannpu"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update Docker images used by Testcontainers in Kotlin tests",
+      "managerFilePatterns": [
+        "/^src/test/.+\\.kt$/"
+      ],
+      "matchStrings": [
+        "PostgreSQLContainer\\(\\s*\"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\"\\s*\\)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "description": "Group TypeSpec libraries",
